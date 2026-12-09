@@ -1,33 +1,31 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
-
 public class Pause : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
-    private bool JogoEstaPausado;
-
     public GameObject painelPause;
-    // Update is called once per frame
+    private bool jogoEstaPausado;
+
     void Update()
     {
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)   // QUANDO
         {
-
-            if (JogoEstaPausado)
-            {
-                JogoEstaPausado = false;
-                Time.timeScale = 1;
-                painelPause.SetActive(JogoEstaPausado);
-            }
-            else
-            {
-                JogoEstaPausado = true;
-                Time.timeScale = 0;
-                painelPause.SetActive(JogoEstaPausado);
-            }
+            AlternarPause();
         }
+    }
+
+    public void AlternarPause()                               // O QUE
+    {
+        if (jogoEstaPausado)
+        {
+            jogoEstaPausado = false;
+            Time.timeScale = 1;
+        }
+        else
+        {
+            jogoEstaPausado = true;
+            Time.timeScale = 0;
+        }
+        painelPause.SetActive(jogoEstaPausado);
     }
 }
