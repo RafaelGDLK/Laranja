@@ -1,4 +1,3 @@
-using Unity.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,7 +22,7 @@ public class MovimentoLaranja : MonoBehaviour
     {
         Debug.Log("ESSE É O PRINT DO C#");
         rb = GetComponent<Rigidbody2D>();
-
+        
     }
 
     // Update is called once per frame
