@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+
 
 public class Cronometro : MonoBehaviour
 {
@@ -29,6 +31,7 @@ public class Cronometro : MonoBehaviour
         {
             jogoAcabou = true;
             Debug.Log("Derrota");
+            SceneManager.LoadScene("Derrota");
         }
     }
 }

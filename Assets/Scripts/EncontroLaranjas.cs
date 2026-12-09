@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 
 public class EncontroLaranjas : MonoBehaviour
@@ -24,6 +25,7 @@ public class EncontroLaranjas : MonoBehaviour
         {
             Debug.Log("VITORIA!");
             cronometro.PararTempo();
+            SceneManager.LoadScene("Vitoria");
         }
 
     }
