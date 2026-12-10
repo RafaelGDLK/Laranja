@@ -30,7 +30,7 @@ Scene List: `Base` (primeira) → `MenuDoJogo` → `Fase1`…`Fase4` → `Vitori
 - Controller das laranjas: `Assets/Arte/Sprites/Laranja1.controller` (parâmetros `Speed` float, `IsGrounded` bool, `Jump` trigger).
 
 ## Scripts (Assets/Scripts)
-- `MovimentoLaranja`: andar/pular por campos `public Key`. Chão = contato com tag `Chao` cuja normal aponta pra cima (≥ 0.7); lateral não libera pulo. Ignora input com `Time.timeScale == 0`. Usa Animator só se existir (`usarAnimator`). Chama `Sons.Pulo()` e `Sons.Deslizando(this, bool)`.
+- `MovimentoLaranja`: andar/pular por campos `public Key`. Chão = contato com tag `Chao` cuja normal aponta pra cima (≥ 0.7); lateral não libera pulo. Ignora input com `Time.timeScale == 0`. Usa Animator só se existir (`usarAnimator`). Chama `Sons.Pulo()`.
 - `Cronometro`: único ponto que encerra a partida. `tempo` com `Time.deltaTime`; `JogoAcabou` (leitura); `GanharJogo()` → Vitoria; `PerderJogo()` → Derrota; tempo esgotado toca `Sons.Murchando()`. `PararTempo()` mantido.
 - `Cesta`: a cada FixedUpdate confere se o centro de cada uma das 2 laranjas (`laranjas[]`, ou tag Laranja) está dentro de `areaDentro`; com as 2 → `Sons.Juntando()` + `GanharJogo()`. `LaranjasDentro` é usado pelo tutorial. (`EncontroLaranjas` foi removido.)
 - `Espremedor` (trigger): usa a referência do Inspector ou `FindAnyObjectByType<Cronometro>()`; ignora se `JogoAcabou`; toca `Sons.Espremedor()`.
@@ -40,7 +40,7 @@ Scene List: `Base` (primeira) → `MenuDoJogo` → `Fase1`…`Fase4` → `Vitori
 - `Inicializador` (Base): se já há outra cena aberta, registra CenaAtual/FaseAtual; senão abre o Menu.
 - `TESTEDEFASES` (na raiz do prefab SistemaFase): carrega a Base se a fase for aberta sozinha no editor (trava estática contra carga dupla).
 - `Volume`: `MudarVolume(float)` → `AudioListener.volume` (slider 0–1).
-- `Sons` (Base): `Sons.Instancia`; estáticos `Pulo()`, `Juntando()`, `Murchando()`, `Espremedor()`, `Confirmar()`, `Deslizando(quem, ativo)`. Cria os próprios AudioSources (efeitos + loop de deslizar, que para no pause). Liga `Confirmar` automaticamente em todo `Button` das cenas carregadas (inclusive inativos) — não precisa On Click. Clips arrastados no Inspector.
+- `Sons` (Base): `Sons.Instancia`; estáticos `Pulo()`, `Juntando()`, `Murchando()`, `Espremedor()`, `Confirmar()`. Cria o próprio AudioSource de efeitos (o som de deslizar foi removido a pedido do Rafa). Liga `Confirmar` automaticamente em todo `Button` das cenas carregadas (inclusive inativos) — não precisa On Click. Clips arrastados no Inspector.
 
 ## Ferramentas de editor (Assets/Editor, fora da build)
 - `MontarMenu` (menu **Laranja > Montar Menu Principal**): monta o visual do MenuDoJogo (fundo `Laranja_Menu.jpg`, título, botões Jogar/Config/Sair à esquerda, painel de opções). Idempotente, com Undo; não mexe em On Click. Canvas em Scale With Screen Size 1920×1080. Título usa o material `Assets/Fontes/Bangers-Regular SDF Titulo.mat`.

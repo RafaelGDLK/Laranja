@@ -24,8 +24,6 @@ public class MovimentoLaranja : MonoBehaviour
     private readonly HashSet<Collider2D> chaoEmbaixo = new HashSet<Collider2D>();
     private bool PodePular { get { return chaoEmbaixo.Count > 0; } }
 
-    private bool deslizando;
-
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer sprite;
@@ -67,28 +65,12 @@ public class MovimentoLaranja : MonoBehaviour
 
         bool noChao = PodePular && rb.linearVelocityY <= 0.01f;
 
-        AtualizarDeslizando(noChao && vx != 0);
-
         if (usarAnimator)
         {
             if (pulou) animator.SetTrigger("Jump");
             animator.SetBool("IsGrounded", noChao);
             animator.SetFloat("Speed", Mathf.Abs(vx));
         }
-    }
-
-    void AtualizarDeslizando(bool agora)
-    {
-        if (agora == deslizando) return; // só avisa quando muda
-        deslizando = agora;
-        Sons.Deslizando(this, deslizando);
-    }
-
-    void OnDisable()
-    {
-        // Laranja desligada/descarregada: para o som de deslizar dela.
-        deslizando = false;
-        Sons.Deslizando(this, false);
     }
 
     void OnCollisionEnter2D(Collision2D colisao) { AvaliarChao(colisao); }

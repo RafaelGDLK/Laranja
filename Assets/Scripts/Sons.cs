@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -16,13 +15,8 @@ public class Sons : MonoBehaviour
     public AudioClip murchando;   // Player_Laranja_Murchando
     public AudioClip espremedor;  // Cenario_Espremedor
     public AudioClip confirmar;   // UI_ConfirmarBotão
-    public AudioClip deslizando;  // Player_Laranja_Deslizando (loop)
 
     private AudioSource fonteEfeitos;   // sons curtos (PlayOneShot)
-    private AudioSource fonteDeslizando; // som em loop enquanto alguma laranja desliza
-
-    // Quem está deslizando agora (as duas laranjas usam o mesmo loop).
-    private readonly HashSet<Object> deslizandoAgora = new HashSet<Object>();
 
     void Awake()
     {
@@ -36,11 +30,6 @@ public class Sons : MonoBehaviour
 
         fonteEfeitos = gameObject.AddComponent<AudioSource>();
         fonteEfeitos.playOnAwake = false;
-
-        fonteDeslizando = gameObject.AddComponent<AudioSource>();
-        fonteDeslizando.playOnAwake = false;
-        fonteDeslizando.loop = true;
-        fonteDeslizando.clip = deslizando;
     }
 
     void OnEnable()
@@ -65,30 +54,12 @@ public class Sons : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        // Para o loop no pause (Time.timeScale = 0) e quando ninguém desliza.
-        deslizandoAgora.RemoveWhere(quem => quem == null); // laranja destruída na troca de cena
-        bool tocar = deslizandoAgora.Count > 0 && Time.timeScale > 0f && fonteDeslizando.clip != null;
-
-        if (tocar && !fonteDeslizando.isPlaying) fonteDeslizando.Play();
-        else if (!tocar && fonteDeslizando.isPlaying) fonteDeslizando.Stop();
-    }
-
     // ---------- Chamadas pelos scripts ----------
     public static void Pulo() { if (Instancia != null) Instancia.Tocar(Instancia.pulo); }
     public static void Juntando() { if (Instancia != null) Instancia.Tocar(Instancia.juntando); }
     public static void Murchando() { if (Instancia != null) Instancia.Tocar(Instancia.murchando); }
     public static void Espremedor() { if (Instancia != null) Instancia.Tocar(Instancia.espremedor); }
     public static void Confirmar() { if (Instancia != null) Instancia.Tocar(Instancia.confirmar); }
-
-    // Cada laranja avisa quando começa/para de deslizar.
-    public static void Deslizando(Object quem, bool ativo)
-    {
-        if (Instancia == null || quem == null) return;
-        if (ativo) Instancia.deslizandoAgora.Add(quem);
-        else Instancia.deslizandoAgora.Remove(quem);
-    }
 
     // Sem Base aberta (primeiro frame de uma fase aberta sozinha) os estáticos acima não fazem nada.
     // Clip não arrastado no Inspector: só ignora.
