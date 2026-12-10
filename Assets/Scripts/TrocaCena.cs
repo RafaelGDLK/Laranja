@@ -3,13 +3,41 @@ using UnityEngine.SceneManagement;
 
 public class TrocaCena : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
+    // Static = Compartilhada por toda cena.
+    public static string CenaAtual = "";
+    
+    public static int FaseAtual = 1;
+    
+    public static int TotalFases = 5;
 
-    public void CarregarCena(string nomeCena)
+    // Fecha cena de cima e abre a nova.
+    public static void Trocar(string NomeCena)
     {
         Time.timeScale = 1;
-        SceneManager.LoadScene(nomeCena);
+        if (CenaAtual != "")
+        {
+            SceneManager.UnloadSceneAsync(CenaAtual);
+        }
+        SceneManager.LoadScene(NomeCena, LoadSceneMode.Additive);
+        CenaAtual = NomeCena;
+    }
+
+    // Botões (On Click)
+    public void CarregarCena(string NomeCena) { Trocar(NomeCena); }
+
+    public void JogarFase(int numero)
+    {
+        FaseAtual = numero;
+        Trocar("Fase" + numero);
+    }
+
+    public void RepetirFase() { Trocar("Fase" + FaseAtual); }
+    
+    public void ProximaFase()
+    {
+        if (FaseAtual < TotalFases) JogarFase(FaseAtual + 1);
+        else Trocar("MenuDoJogo"); //Zerou o jogo
     }
 
     public void SairDoJogo()

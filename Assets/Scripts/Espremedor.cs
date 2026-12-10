@@ -8,7 +8,7 @@ public class Espremedor : MonoBehaviour
 
     void Start()
     {
-        
+        cronometro = FindAnyObjectByType<Cronometro>();
     }
 
     // Update is called once per frame

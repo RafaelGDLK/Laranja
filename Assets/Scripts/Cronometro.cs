@@ -31,7 +31,7 @@ public class Cronometro : MonoBehaviour
         {
             jogoAcabou = true;
             Debug.Log("Derrota");
-            SceneManager.LoadScene("Derrota");
+            TrocaCena.Trocar("Derrota");
         }
     }
 }

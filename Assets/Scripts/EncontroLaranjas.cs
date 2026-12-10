@@ -25,7 +25,7 @@ public class EncontroLaranjas : MonoBehaviour
         {
             Debug.Log("VITORIA!");
             cronometro.PararTempo();
-            SceneManager.LoadScene("Vitoria");
+            TrocaCena.Trocar("Vitoria");
         }
 
     }
