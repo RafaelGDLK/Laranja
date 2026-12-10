@@ -9,7 +9,16 @@ public class TrocaCena : MonoBehaviour
     
     public static int FaseAtual = 1;
     
-    public static int TotalFases = 5;
+    public static int TotalFases = 4; // Fase1 = tutorial, Fases 2-4 = comuns
+
+    [Tooltip("Opcional. Some quando a fase atual é a última (ex.: botão Próxima Fase na Vitoria).")]
+    public GameObject esconderNaUltimaFase;
+
+    void Start()
+    {
+        if (esconderNaUltimaFase != null)
+            esconderNaUltimaFase.SetActive(FaseAtual < TotalFases);
+    }
 
     // Fecha cena de cima e abre a nova.
     public static void Trocar(string NomeCena)

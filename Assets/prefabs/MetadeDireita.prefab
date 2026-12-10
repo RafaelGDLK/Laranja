@@ -184,4 +184,5 @@ MonoBehaviour:
   TeclaPulo: 63
   TeclaEsquerda: 61
   velocidade: 5
-  forca_pulo: 7
+  forca_pulo: 8.5
+  usarAnimator: 1

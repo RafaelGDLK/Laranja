@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3893503094483572397}
   - component: {fileID: 3647382450399155725}
   - component: {fileID: 2693003937835508840}
-  - component: {fileID: 8676117962415894119}
   - component: {fileID: 4471015383521638043}
   m_Layer: 4
   m_Name: MetadeEsquerda
@@ -176,21 +175,8 @@ MonoBehaviour:
   TeclaPulo: 37
   TeclaEsquerda: 15
   velocidade: 5
-  forca_pulo: 7
+  forca_pulo: 8.5
   usarAnimator: 1
---- !u!114 &8676117962415894119
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 362847947176375446}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce13f58c6c229834bb9f0e25ccbd7838, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EncontroLaranjas
-  cronometro: {fileID: 0}
 --- !u!95 &4471015383521638043
 Animator:
   serializedVersion: 7
