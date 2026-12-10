@@ -11,10 +11,11 @@ GameObject:
   - component: {fileID: 2831574612141732720}
   - component: {fileID: 3620445080081067147}
   - component: {fileID: 3893503094483572397}
-  - component: {fileID: 5715158595354919331}
+  - component: {fileID: 3647382450399155725}
   - component: {fileID: 2693003937835508840}
   - component: {fileID: 8676117962415894119}
-  m_Layer: 0
+  - component: {fileID: 4471015383521638043}
+  m_Layer: 4
   m_Name: MetadeEsquerda
   m_TagString: Laranja
   m_Icon: {fileID: 0}
@@ -85,12 +86,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0.62663656, b: 0, a: 1}
+  m_Sprite: {fileID: 21300000, guid: f61a967b2e7d0c9428a4a216c4a86040, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.28125, y: 1.5625}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -123,8 +124,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!61 &5715158595354919331
-BoxCollider2D:
+--- !u!58 &3647382450399155725
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -157,18 +158,8 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
+  m_Offset: {x: -0.02, y: 0}
+  m_Radius: 0.69
 --- !u!114 &2693003937835508840
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,6 +177,7 @@ MonoBehaviour:
   TeclaEsquerda: 15
   velocidade: 5
   forca_pulo: 7
+  usarAnimator: 1
 --- !u!114 &8676117962415894119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,3 +191,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EncontroLaranjas
   cronometro: {fileID: 0}
+--- !u!95 &4471015383521638043
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362847947176375446}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a580ebbb1b3913b47bd7909de3f6d2b1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
