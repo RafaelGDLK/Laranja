@@ -133,19 +133,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3.3333337
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.8888888
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.13444442
+      value: -1.36
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.6166667
+      value: 0.26
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1630,9 +1630,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '<color=#F7931E>A  D</color> andar
+  m_text: '<color=#F7931E>W</color> pular
 
-    <color=#F7931E>W</color> pular'
+    <color=#F7931E>A  D</color> andar
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5f7e1d399d003a04594a933921705909, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: cd382015b4224dc4e863b3b502cbc666, type: 2}
@@ -1867,19 +1869,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3.3333337
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.8888888
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.90111107
+      value: 0.77
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.6166667
+      value: 0.227
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2509,7 +2511,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.0171, y: 0.0096, z: 0}
-  m_LocalScale: {x: 0.5546988, y: 0.5546988, z: 0.7924269}
+  m_LocalScale: {x: 0.6772872, y: 0.6772872, z: 0.9675532}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2760,7 +2762,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#F7931E>\u2190  \u2192</color> andar\n<color=#F7931E>\u2191</color> pular"
+  m_text: "<color=#F7931E>\u2191</color> pular\n<color=#F7931E>\u2190  \u2192</color> andar\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5f7e1d399d003a04594a933921705909, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: cd382015b4224dc4e863b3b502cbc666, type: 2}
@@ -2915,13 +2917,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Espremedor
       objectReference: {fileID: 0}
+    - target: {fileID: 7288404257300403452, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7288404257300403452, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7288404257300403452, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
+      propertyPath: m_Offset.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.952381
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.7777776
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2929,7 +2943,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.862222
+      value: -5.16
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2987,11 +3001,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.9523823
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.7777776
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2999,7 +3013,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.862222
+      value: -5.18
       objectReference: {fileID: 0}
     - target: {fileID: 8095152255592167401, guid: 77d1a587b4591c14ebe68d25552ca01f, type: 3}
       propertyPath: m_LocalPosition.z
