@@ -10,6 +10,15 @@ public class Cronometro : MonoBehaviour
 
     public bool JogoAcabou { get { return jogoAcabou; } }
 
+    // Tempo com que a fase começou (o valor do Inspector) e quanto ainda resta, de 1 a 0.
+    public float TempoTotal { get; private set; }
+    public float Fracao { get { return TempoTotal > 0f ? Mathf.Clamp01(tempo / TempoTotal) : 0f; } }
+
+    void Awake()
+    {
+        TempoTotal = tempo;
+    }
+
     void Update()
     {
         if (jogoAcabou) return;

@@ -1,15 +1,19 @@
 using System.Linq;
 using TMPro;
 using UnityEditor;
+using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Ferramenta de editor (não vai pra build): monta o visual do MenuDoJogo
 // conforme o mockup. Menu: Laranja > Montar Menu Principal.
 // Pode rodar de novo quantas vezes quiser; tudo entra no Undo (Ctrl+Z).
-// Não mexe nos On Click dos botões, só no visual/posição.
+// Não mexe nos On Click dos botões que já existiam, só no visual/posição.
+// Créditos: cria o botão (canto inferior direito) e o PainelCreditos, ligados como o
+// Config/PainelOpcoes (GameObject.SetActive no On Click, sem script novo).
 public static class MontarMenu
 {
     const string CaminhoCena = "Assets/Scenes/MenuDoJogo.unity";
@@ -18,6 +22,15 @@ public static class MontarMenu
     const string CaminhoMaterialTitulo = "Assets/Fontes/Bangers-Regular SDF Titulo.mat";
 
     const string TextoTitulo = "Lar & Anja";
+
+    const string TituloCreditos = "SenacGameJam_8aEdicao";
+    static readonly string[,] Creditos =
+    {
+        { "Fred", "Músicas, efeitos sonoros e level design" },
+        { "Luan", "Telas e background" },
+        { "Rafael", "Programação" },
+        { "Samuel", "Level design, pixel art e tech art" },
+    };
 
     // Resolução de referência = proporção da arte (16:9).
     static readonly Vector2 Referencia = new Vector2(1920, 1080);
@@ -102,6 +115,9 @@ public static class MontarMenu
         }
         else Debug.LogWarning("MontarMenu: 'PainelOpcoes' não encontrado; painel não foi ajustado.");
 
+        // ---------- Créditos: botão no canto inferior direito + painel ----------
+        MontarCreditos(canvas, fonte);
+
         Undo.CollapseUndoOperations(grupo);
         EditorSceneManager.MarkSceneDirty(cena);
         Debug.Log("MontarMenu: menu montado. Salve a cena MenuDoJogo (Ctrl+S).");
@@ -157,6 +173,78 @@ public static class MontarMenu
             Posicionar(voltar.gameObject, Centro, Centro, Centro, new Vector2(0, -220), new Vector2(320, 110));
             EstilizarBotao(voltar.gameObject, null, fonte, 80, TextAlignmentOptions.Center, Branco);
         }
+    }
+
+    static void MontarCreditos(Transform canvas, TMP_FontAsset fonte)
+    {
+        // Painel no mesmo estilo do de Opções: fundo escuro translúcido por cima da arte.
+        GameObject painel = AcharOuCriar(canvas, "PainelCreditos", typeof(Image));
+        RectTransform rtPainel = (RectTransform)painel.transform;
+        Undo.RecordObject(rtPainel, "Painel");
+        rtPainel.anchorMin = Vector2.zero;
+        rtPainel.anchorMax = Vector2.one;
+        rtPainel.offsetMin = Vector2.zero;
+        rtPainel.offsetMax = Vector2.zero;
+        rtPainel.localScale = Vector3.one;
+        Image fundo = painel.GetComponent<Image>();
+        Undo.RecordObject(fundo, "Painel");
+        fundo.color = FundoPainel;
+        fundo.raycastTarget = true; // bloqueia clique nos botões do menu atrás
+
+        GameObject titulo = AcharOuCriar(painel.transform, "Titulo", typeof(TextMeshProUGUI));
+        Posicionar(titulo, Centro, Centro, Centro, new Vector2(0, 210), new Vector2(1600, 180)); // abaixo do título do menu, que aparece esmaecido atrás
+        Texto(titulo, TituloCreditos, fonte, 120, Laranja, TextAlignmentOptions.Center);
+        titulo.GetComponent<TextMeshProUGUI>().fontSharedMaterial = MaterialTitulo(fonte);
+
+        // Nome em laranja + função em branco, uma pessoa por linha.
+        string corNome = ColorUtility.ToHtmlStringRGB(Laranja);
+        var linhas = new System.Text.StringBuilder();
+        for (int i = 0; i < Creditos.GetLength(0); i++)
+        {
+            if (i > 0) linhas.Append('\n');
+            linhas.Append("<color=#").Append(corNome).Append('>').Append(Creditos[i, 0]).Append(":</color> ").Append(Creditos[i, 1]);
+        }
+        GameObject lista = AcharOuCriar(painel.transform, "Lista", typeof(TextMeshProUGUI));
+        Posicionar(lista, Centro, Centro, Centro, new Vector2(0, -75), new Vector2(1500, 400));
+        Texto(lista, linhas.ToString(), fonte, 64, Branco, TextAlignmentOptions.Center);
+        TextMeshProUGUI tmpLista = lista.GetComponent<TextMeshProUGUI>();
+        Undo.RecordObject(tmpLista, "Texto");
+        tmpLista.lineSpacing = 25;
+
+        GameObject voltar = BotaoTexto(painel.transform, "VoltarMenu");
+        Posicionar(voltar, Centro, Centro, Centro, new Vector2(0, -380), new Vector2(560, 110));
+        EstilizarBotao(voltar, "Voltar ao Menu", fonte, 80, TextAlignmentOptions.Center, Branco);
+        LigarSetActive(voltar.GetComponent<Button>(), painel, false);
+
+        GameObject abrir = BotaoTexto(canvas, "Creditos");
+        Vector2 cantoInfDir = new Vector2(1f, 0f);
+        Posicionar(abrir, cantoInfDir, cantoInfDir, cantoInfDir, new Vector2(-50, 30), new Vector2(380, 120));
+        EstilizarBotao(abrir, "Créditos", fonte, 90, TextAlignmentOptions.Right, Marrom);
+        LigarSetActive(abrir.GetComponent<Button>(), painel, true);
+
+        Undo.SetSiblingIndex(painel.transform, canvas.childCount - 1, "Ordem"); // por cima de tudo, inclusive do botão
+
+        if (painel.activeSelf) Undo.RecordObject(painel, "Painel");
+        painel.SetActive(false); // começa fechado, como o PainelOpcoes
+    }
+
+    // Botão só de texto (Image invisível + Button + filho TMP), o mesmo formato dos outros do menu.
+    static GameObject BotaoTexto(Transform pai, string nome)
+    {
+        GameObject b = AcharOuCriar(pai, nome, typeof(Image), typeof(Button));
+        if (b.GetComponentInChildren<TextMeshProUGUI>(true) == null)
+            AcharOuCriar(b.transform, "Text (TMP)", typeof(TextMeshProUGUI));
+        return b;
+    }
+
+    // On Click = alvo.SetActive(valor). Refaz a ligação a cada execução (idempotente).
+    static void LigarSetActive(Button botao, GameObject alvo, bool valor)
+    {
+        Undo.RecordObject(botao, "On Click");
+        for (int i = botao.onClick.GetPersistentEventCount() - 1; i >= 0; i--)
+            UnityEventTools.RemovePersistentListener(botao.onClick, i);
+        UnityEventTools.AddBoolPersistentListener(botao.onClick, new UnityAction<bool>(alvo.SetActive), valor);
+        EditorUtility.SetDirty(botao);
     }
 
     static void BotaoMenu(Transform canvas, string nome, string texto, TMP_FontAsset fonte, Vector2 ancora, Vector2 pos, Vector2 tam)

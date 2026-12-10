@@ -153,7 +153,6 @@ MonoBehaviour:
   murchando: {fileID: 8300000, guid: 47d8f0f3f853cd74584a874ee7d10bec, type: 3}
   espremedor: {fileID: 8300000, guid: 22f0b400028d96346a01c07072ccd752, type: 3}
   confirmar: {fileID: 8300000, guid: 09ccbd3072dee3648bf0c0c3a3d26b74, type: 3}
-  deslizando: {fileID: 8300000, guid: 4673367be7ade514f951602fe5927c4c, type: 3}
 --- !u!4 &354889751
 Transform:
   m_ObjectHideFlags: 0

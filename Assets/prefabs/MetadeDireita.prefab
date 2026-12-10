@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 2077031319004590985}
   - component: {fileID: 286131120233596434}
   - component: {fileID: 6928091720403242048}
-  - component: {fileID: 5377045239277306047}
   - component: {fileID: 5190511499927106616}
+  - component: {fileID: 4044118087351593261}
+  - component: {fileID: 5727983862981576018}
   m_Layer: 0
   m_Name: MetadeDireita
   m_TagString: Laranja
@@ -84,8 +85,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0.62663656, b: 0, a: 1}
+  m_Sprite: {fileID: 21300000, guid: ca94c0a5c27908941a6a3a0d021ad370, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -122,8 +123,26 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!61 &5377045239277306047
-BoxCollider2D:
+--- !u!114 &5190511499927106616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8783087698452668087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a8716e75fe0b22429fad0dc7ed6d6e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovimentoLaranja
+  TeclaDireita: 62
+  TeclaPulo: 63
+  TeclaEsquerda: 61
+  velocidade: 5
+  forca_pulo: 8.5
+  usarAnimator: 1
+--- !u!58 &4044118087351593261
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -156,33 +175,27 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
---- !u!114 &5190511499927106616
-MonoBehaviour:
+  m_Offset: {x: 0.0020116568, y: 0.008322716}
+  m_Radius: 0.68
+--- !u!95 &5727983862981576018
+Animator:
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8783087698452668087}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a8716e75fe0b22429fad0dc7ed6d6e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovimentoLaranja
-  TeclaDireita: 62
-  TeclaPulo: 63
-  TeclaEsquerda: 61
-  velocidade: 5
-  forca_pulo: 8.5
-  usarAnimator: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: e2343499d274a5c45ac5b30cca07d00f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

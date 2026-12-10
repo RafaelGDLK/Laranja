@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 // Ferramenta de editor (não vai pra build). Menu: Laranja > Montar Fases (1-4).
 //
@@ -49,7 +50,15 @@ public static class MontarFases
     // Pulo 7 → 8,5 (altura 2,5 → 3,68). As imagens têm degraus de 3,1 a 3,3 unidades
     // (Fase 3 e 4), impossíveis com o pulo antigo.
     const float ForcaPulo = 8.5f;
-    const float TempoTutorial = 60f; // Fase 1: mais tempo para ler as dicas (as outras mantêm o do prefab)
+
+    // Animação da MetadeDireita (feita pela equipe de animação, commit eb47ce7 da branch animações).
+    // A ferramenta só liga o que já existe; se os arquivos não estiverem no projeto, não mexe.
+    const string ControllerLaranjaDir = "Assets/Arte/Sprites/Laranja2.overrideController";
+    const string SpriteInicialLaranjaDir = "Assets/Arte/Sprites/Frame_8 1.asset";
+    const float RaioLaranjaDir = 0.68f; // valor do commit da equipe de animação
+    // Tempo (s) de cada fase, num lugar só. Fase 1 (tutorial) tem o dobro para ler as dicas.
+    static readonly float[] TempoDaFase = { 30f, 15f, 15f, 15f };
+    const float TempoPadrao = 15f; // valor do prefab SistemaFase
 
     // ---------------- cores ----------------
     static readonly Color Marrom = new Color32(0x3A, 0x1D, 0x0A, 0xFF);
@@ -603,9 +612,9 @@ public static class MontarFases
             if (PrefabUtility.IsAddedComponentOverride(t)) Object.DestroyImmediate(t);
 
         Cronometro cron = sistema.GetComponentInChildren<Cronometro>(true);
-        if (cron != null && numero == 1)
+        if (cron != null)
         {
-            cron.tempo = TempoTutorial;
+            cron.tempo = TempoDaFase[numero - 1];
             EditorUtility.SetDirty(cron);
         }
         return sistema;
@@ -718,10 +727,43 @@ public static class MontarFases
                 GameObjectUtility.RemoveMonoBehavioursWithMissingScript(raiz);
                 MovimentoLaranja mov = raiz.GetComponent<MovimentoLaranja>();
                 if (mov != null) mov.forca_pulo = ForcaPulo;
+                if (caminho == PrefabLaranjaDir) LigarAnimacaoLaranjaDir(raiz, mov);
                 PrefabUtility.SaveAsPrefabAsset(raiz, caminho);
             }
             finally { PrefabUtility.UnloadPrefabContents(raiz); }
         }
+    }
+
+    // MetadeDireita igual à esquerda: sprite e Animator próprios (Override Controller do Laranja1,
+    // mesmos parâmetros Speed/IsGrounded/Jump) e colisor redondo. Mantém o SemAtrito do colisor antigo
+    // (o commit tinha perdido o material, e sem ele a laranja gruda nas paredes).
+    static void LigarAnimacaoLaranjaDir(GameObject raiz, MovimentoLaranja mov)
+    {
+        var controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(ControllerLaranjaDir);
+        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteInicialLaranjaDir);
+        if (controller == null || sprite == null)
+        {
+            Debug.LogWarning("MontarFases: animação da MetadeDireita não encontrada (" + ControllerLaranjaDir +
+                             "). A laranja da direita continua com o placeholder.");
+            return;
+        }
+
+        SpriteRenderer sr = raiz.GetComponent<SpriteRenderer>();
+        sr.sprite = sprite;
+        sr.color = Color.white;
+
+        if (raiz.TryGetComponent(out BoxCollider2D caixa))
+        {
+            PhysicsMaterial2D material = caixa.sharedMaterial;
+            Object.DestroyImmediate(caixa);
+            CircleCollider2D circulo = raiz.AddComponent<CircleCollider2D>();
+            circulo.radius = RaioLaranjaDir;
+            circulo.sharedMaterial = material;
+        }
+
+        if (!raiz.TryGetComponent(out Animator animator)) animator = raiz.AddComponent<Animator>();
+        animator.runtimeAnimatorController = controller;
+        if (mov != null) mov.usarAnimator = true;
     }
 
     // Remove o Pause duplicado (sem painel, dava erro a cada Esc) e põe o TESTEDEFASES no prefab.
@@ -736,9 +778,100 @@ public static class MontarFases
                     if (p.painelPause == null) Object.DestroyImmediate(p);
 
             if (raiz.GetComponent<TESTEDEFASES>() == null) raiz.AddComponent<TESTEDEFASES>();
+            Cronometro cron = raiz.GetComponentInChildren<Cronometro>(true);
+            if (cron != null) cron.tempo = TempoPadrao;
+            CriarBarraSuco(raiz);
             PrefabUtility.SaveAsPrefabAsset(raiz, PrefabSistemaFase);
         }
         finally { PrefabUtility.UnloadPrefabContents(raiz); }
+    }
+
+    // ---------- Barra de suco (tempo) ----------
+    const string SpriteMolduraSuco = "Assets/Arte/Sprites/Barra de suco.png";
+    const int EscalaHud = 6;                                    // 1 px da arte = 6 px numa tela 1920x1080
+    static readonly Color CorSuco = new Color32(240, 152, 0, 255);   // laranja da arte das metades
+    static readonly Color CorBrilho = new Color32(240, 186, 38, 255);
+
+    // Canvas próprio (CanvasHud) que escala com a tela, atrás do CanvasFase: o pause fica por cima.
+    // Moldura = sprite 64x16 "Barra de suco"; o suco é um retângulo atrás dela, no vão interno
+    // (pixels 4 a 60 na horizontal, 2 a 13 na vertical), e o BarraSuco encolhe a largura dele.
+    static void CriarBarraSuco(GameObject raiz)
+    {
+        Transform antigo = raiz.transform.Find("CanvasHud");
+        if (antigo != null) Object.DestroyImmediate(antigo.gameObject);
+
+        Sprite moldura = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteMolduraSuco);
+        if (moldura == null)
+        {
+            Debug.LogWarning("MontarFases: sprite da barra de suco não encontrado (" + SpriteMolduraSuco + ").");
+            return;
+        }
+
+        var canvasGo = new GameObject("CanvasHud", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+        canvasGo.layer = LayerMask.NameToLayer("UI");
+        canvasGo.transform.SetParent(raiz.transform, false);
+        Canvas canvas = canvasGo.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = -1;
+        canvas.pixelPerfect = true;
+        CanvasScaler scaler = canvasGo.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        RectTransform barra = NovoUi("BarraSuco", canvasGo.transform);
+        barra.anchorMin = barra.anchorMax = new Vector2(0.5f, 1f);
+        barra.pivot = new Vector2(0.5f, 1f);
+        barra.anchoredPosition = new Vector2(0f, -4 * EscalaHud);
+        barra.sizeDelta = new Vector2(64, 16) * EscalaHud;
+
+        RectTransform vao = NovoUi("Vao", barra);
+        Esticar(vao, new Vector2(4, 2) * EscalaHud, new Vector2(-3, -2) * EscalaHud);
+
+        RectTransform suco = NovoUi("Suco", vao);
+        Esticar(suco, Vector2.zero, Vector2.zero);
+        Imagem(suco, null, CorSuco);
+
+        RectTransform brilho = NovoUi("Brilho", suco);       // faixa clara no alto do suco
+        brilho.anchorMin = new Vector2(0f, 1f);
+        brilho.anchorMax = Vector2.one;
+        brilho.pivot = new Vector2(0.5f, 1f);
+        brilho.offsetMin = new Vector2(0f, -2 * EscalaHud);
+        brilho.offsetMax = Vector2.zero;
+        Imagem(brilho, null, CorBrilho);
+
+        RectTransform contorno = NovoUi("Moldura", barra);   // por último: desenha por cima do suco
+        Esticar(contorno, Vector2.zero, Vector2.zero);
+        Imagem(contorno, moldura, Color.white);
+
+        BarraSuco script = barra.gameObject.AddComponent<BarraSuco>();
+        script.cronometro = raiz.GetComponentInChildren<Cronometro>(true);
+        script.suco = suco;
+        script.pixelsDeLargura = 57;
+    }
+
+    static RectTransform NovoUi(string nome, Transform pai)
+    {
+        var go = new GameObject(nome, typeof(RectTransform));
+        go.layer = LayerMask.NameToLayer("UI");
+        go.transform.SetParent(pai, false);
+        return (RectTransform)go.transform;
+    }
+
+    static void Esticar(RectTransform rt, Vector2 offsetMin, Vector2 offsetMax)
+    {
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = offsetMin;
+        rt.offsetMax = offsetMax;
+    }
+
+    static void Imagem(RectTransform rt, Sprite sprite, Color cor)
+    {
+        Image img = rt.gameObject.AddComponent<Image>();
+        img.sprite = sprite;
+        img.color = cor;
+        img.raycastTarget = false;
     }
 
     static TMP_FontAsset PrepararFonte()
