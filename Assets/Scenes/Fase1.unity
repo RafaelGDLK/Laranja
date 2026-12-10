@@ -456,6 +456,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8353600406239326728, guid: a696a480eb99e534b9b7b5e174ad4b0b, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: bbf885b9fce79284db0937985ebca879, type: 2}
     - target: {fileID: 8783087698452668087, guid: a696a480eb99e534b9b7b5e174ad4b0b, type: 3}
       propertyPath: m_Name
       value: MetadeDireita
