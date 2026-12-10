@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8353600406239326728}
   - component: {fileID: 5190511499927106616}
   - component: {fileID: 8597701537702958815}
-  m_Layer: 0
+  m_Layer: 4
   m_Name: MetadeDireita
   m_TagString: Laranja
   m_Icon: {fileID: 0}

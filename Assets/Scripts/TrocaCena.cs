@@ -9,7 +9,7 @@ public class TrocaCena : MonoBehaviour
     
     public static int FaseAtual = 1;
     
-    public static int TotalFases = 5;
+    public static int TotalFases = 4;
 
     // Fecha cena de cima e abre a nova.
     public static void Trocar(string NomeCena)
